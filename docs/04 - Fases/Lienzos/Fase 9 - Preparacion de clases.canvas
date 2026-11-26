@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"phase9","type":"text","text":"# Fase 9 — Preparacion de clases\n\nEstado: Pendiente","x":0,"y":0,"width":460,"height":160},
+		{"id":"accept9","type":"text","text":"## Criterio de aceptacion\nel profesor planifica una clase futura en varios bloques con formato basico y tablas, autoguarda un bloque sin perder el resto, recarga la pagina y recupera todo, y la administracion la consulta sin poder editarla.","x":540,"y":0,"width":460,"height":200},
+		{"id":"bullets9","type":"text","text":"## Contenido\n- CRUD de preparaciones con estados; la preparacion es la cabecera y el contenido vive en bloques ordenados (ADR-041 - Bloques de preparacion y guardado incremental).\n- Bloques con titulo, fechas opcionales y contenido enriquecido saneado con formato basico y tablas, sin imagenes ni scripts; limite de 256 KB por bloque.\n- Autoguardado por bloque y guardado completo de cabecera y bloques en una transaccion.\n- Orden compacto de 1 a N, maximo 100 bloques, reordenacion explicita y borrado en cascada.\n- Concurrencia optimista con version en cabecera y bloque; un desajuste responde 409 sin sobrescribir.\n- Vinculo opcional con sesion.\n- Filtros por asignatura, estado y fechas.\n- Consulta administrativa en solo lectura, incluidos borradores.\n- Tests de borrado solo en borrador, saneado de HTML, autoguardado, orden, conflictos de version y aislamiento.","x":0,"y":240,"width":460,"height":620},
+		{"id":"sub9_1","type":"text","text":"### 9.1\n\nPreparaciones y cabecera: CRUD con estados, filtros por asignatura, estado y fechas, vinculo opcional con sesion y borrado solo en borrador.\n\n**Criterio:** El profesor crea una preparacion en borrador, la filtra por asignatura, estado y fechas, y la administracion la consulta sin editarla.","x":540,"y":240,"width":460,"height":260},
+		{"id":"subsub9_1_1","type":"text","text":"#### 9.1.1\n\nCabecera de la preparacion con estados, filtros y vinculo opcional con sesion.\n\n**Criterio:** ?estado=BORRADOR&asignaturaId=... devuelve solo las del profesor; la administracion no recibe botones de guardado ni admite PUT.","x":1080,"y":240,"width":460,"height":240},
+		{"id":"subsub9_1_2","type":"text","text":"#### 9.1.2\n\nBorrado solo en borrador.\n\n**Criterio:** Una preparacion publicada no se borra y el intento responde 409.","x":1080,"y":520,"width":460,"height":180},
+		{"id":"sub9_2","type":"text","text":"### 9.2\n\nBloques y contenido: bloques ordenados con titulo, fechas opcionales y HTML saneado, limite de 256 KB por bloque, orden compacto, reordenacion explicita y borrado en cascada.\n\n**Criterio:** Un bloque admite formato basico y tablas, el orden queda compacto de 1 a N y el HTML peligroso se sanea.","x":540,"y":740,"width":460,"height":280},
+		{"id":"subsub9_2_1","type":"text","text":"#### 9.2.1\n\nBloques ordenados con titulo, fechas opcionales y HTML enriquecido saneado.\n\n**Criterio:** Un bloque con negrita y una tabla conserva el formato; un <script> se elimina al guardar el HTML saneado.","x":1080,"y":740,"width":460,"height":220},
+		{"id":"subsub9_2_2","type":"text","text":"#### 9.2.2\n\nLimite de 256 KB por bloque, orden compacto, reordenacion explicita y borrado en cascada.\n\n**Criterio:** El orden queda de 1 a N sin huecos y borrar la cabecera borra sus bloques.","x":1080,"y":1000,"width":460,"height":220},
+		{"id":"sub9_3","type":"text","text":"### 9.3\n\nAutoguardado, concurrencia y consulta administrativa: autoguardado por bloque, guardado completo transaccional, versiones y 409, consulta de solo lectura y tests.\n\n**Criterio:** El profesor autoguarda un bloque sin perder el resto, recarga y recupera todo; un desajuste de version responde 409 y la administracion solo lee.","x":540,"y":1260,"width":460,"height":280},
+		{"id":"subsub9_3_1","type":"text","text":"#### 9.3.1\n\nAutoguardado por bloque y guardado completo de cabecera y bloques en una transaccion.\n\n**Criterio:** Autoguardar el bloque 2 deja intactos los bloques 1 y 3; tras recargar, los tres recuperan su contenido.","x":1080,"y":1260,"width":460,"height":240},
+		{"id":"subsub9_3_2","type":"text","text":"#### 9.3.2\n\nversion en cabecera y bloque con 409 y consulta administrativa de solo lectura.\n\n**Criterio:** Guardar con una version desactualizada responde 409 sin sobrescribir; la administracion recibe 403 al intentar guardar.","x":1080,"y":1540,"width":460,"height":240}
+	],
+	"edges":[
+		{"id":"e_phase_bullets9","fromNode":"phase9","fromSide":"bottom","toNode":"bullets9","toSide":"top"},
+		{"id":"e_phase_accept9","fromNode":"phase9","fromSide":"right","toNode":"accept9","toSide":"left"},
+		{"id":"e_bullets_sub9_1","fromNode":"bullets9","fromSide":"right","toNode":"sub9_1","toSide":"left"},
+		{"id":"e_sub9_1_subsub9_1_1","fromNode":"sub9_1","fromSide":"right","toNode":"subsub9_1_1","toSide":"left"},
+		{"id":"e_sub9_2_subsub9_2_1","fromNode":"sub9_2","fromSide":"right","toNode":"subsub9_2_1","toSide":"left"},
+		{"id":"e_sub9_3_subsub9_3_1","fromNode":"sub9_3","fromSide":"right","toNode":"subsub9_3_1","toSide":"left"},
+		{"id":"2bf8c93694b93818","fromNode":"sub9_1","fromSide":"bottom","toNode":"sub9_2","toSide":"top"},
+		{"id":"7231d95c4ffbb788","fromNode":"sub9_2","fromSide":"bottom","toNode":"sub9_3","toSide":"top"},
+		{"id":"0d53ed6272904569","fromNode":"subsub9_1_1","fromSide":"bottom","toNode":"subsub9_1_2","toSide":"top"},
+		{"id":"13d7c0eab7671e34","fromNode":"subsub9_2_1","fromSide":"bottom","toNode":"subsub9_2_2","toSide":"top"},
+		{"id":"12941f4ad99550e0","fromNode":"subsub9_3_1","fromSide":"bottom","toNode":"subsub9_3_2","toSide":"top"}
+	]
+}

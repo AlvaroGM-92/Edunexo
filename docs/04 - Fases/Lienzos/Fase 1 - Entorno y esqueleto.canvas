@@ -1,0 +1,43 @@
+{
+	"nodes":[
+		{"id":"phase1","type":"text","text":"# Fase 1 — Entorno y esqueleto\n\nEstado: Pendiente","x":0,"y":0,"width":460,"height":160},
+		{"id":"accept1","type":"text","text":"## Criterio de aceptacion\ndocker compose up -d, ./mvnw spring-boot:run y npm start funcionan; la home carga, el health devuelve UP y existe una mancomunidad sembrada.","x":540,"y":0,"width":460,"height":180},
+		{"id":"bullets1","type":"text","text":"## Contenido\n- Crear backend/ con Spring Initializr (Maven, Java 21, Web, JPA, Security, Validation, Flyway, MySQL, Actuator).\n- Crear frontend/ con Angular 22 (SCSS, routing, standalone).\n- compose.yaml con MySQL 8.4 y volumen persistente.\n- Configurar perfiles dev y test; .env.example.\n- Flyway con la migracion inicial: mancomunidad, usuario, usuario_mancomunidad, refresh_token, verificacion_email, evento_seguridad, limite_peticion, idempotencia, curso_escolar y el resto del esquema base, con version en las tablas editables.\n- Sembrar una mancomunidad de desarrollo de tipo MUSICA, su curso 2026-2027 activo y un administrador de prueba.\n- TenantContext y filtro base de aislamiento, aunque el login completo llegue en la Fase 2.\n- Endpoint /actuator/health y pantalla inicial de Angular.\n- Proxy de Angular hacia /api, que incluye la API bajo /api/v1.\n- README con arranque en tres comandos.\n- Sin importacion de datos existentes en la v1; si un centro llega con datos, se carga con el script de operacion filtrado por mancomunidad_id.\n- Pipeline de GitHub Actions con build, tests, lint y validacion de migraciones para main y publicacion de imagenes por etiqueta.","x":0,"y":240,"width":460,"height":860},
+		{"id":"sub1_1","type":"text","text":"### 1.1\n\nEsqueleto de backend con Spring Initializr (Web, Actuator), perfiles dev y test y /actuator/health.\n\n**Criterio:** ./mvnw spring-boot:run arranca y /actuator/health devuelve UP sin base de datos.","x":540,"y":240,"width":460,"height":220},
+		{"id":"subsub1_1_1","type":"text","text":"#### 1.1.1\n\nProyecto Maven con Java 21, dependencias Web y Actuator, perfiles dev y test y .gitignore.\n\n**Criterio:** ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev arranca y el log no muestra errores de beans ni de properties.","x":1080,"y":240,"width":460,"height":240},
+		{"id":"subsub1_1_2","type":"text","text":"#### 1.1.2\n\nTest de arranque del contexto con perfil test y endpoint /actuator/health.\n\n**Criterio:** El test contextLoads pasa con @ActiveProfiles(\"test\") sin Docker ni MySQL levantados.","x":1080,"y":520,"width":460,"height":240},
+		{"id":"sub1_2","type":"text","text":"### 1.2\n\ncompose.yaml con MySQL 8.4, Flyway, esquema base y seed de mancomunidad de tipo MUSICA, curso 2026-2027 y administrador.\n\n**Criterio:** docker compose up -d levanta MySQL y Flyway aplica las migraciones sin errores.","x":540,"y":800,"width":460,"height":240},
+		{"id":"subsub1_2_1","type":"text","text":"#### 1.2.1\n\ncompose.yaml con MySQL 8.4, volumen persistente, perfiles y .env.example.\n\n**Criterio:** docker compose ps muestra MySQL healthy y el backend lee SPRING_DATASOURCE_* del entorno.","x":1080,"y":800,"width":460,"height":220},
+		{"id":"subsub1_2_2","type":"text","text":"#### 1.2.2\n\nMigracion inicial de mancomunidad, usuario, usuario_mancomunidad, refresh_token, verificacion_email, evento_seguridad, limite_peticion, idempotencia y curso_escolar, con version en las tablas editables.\n\n**Criterio:** flyway_schema_history queda con V1 aplicada y todas las tablas editables tienen la columna version.","x":1080,"y":1060,"width":460,"height":280},
+		{"id":"subsub1_2_3","type":"text","text":"#### 1.2.3\n\nSeed de demo-a: mancomunidad de tipo MUSICA, curso 2026-2027 activo y administrador de prueba.\n\n**Criterio:** Tras el arranque existe esa mancomunidad con su curso activo y un administrador sembrado.","x":1080,"y":1380,"width":460,"height":220},
+		{"id":"sub1_3","type":"text","text":"### 1.3\n\nTenantContext, resolucion de la mancomunidad activa, filtro base de aislamiento y seed de demo-b con un profesor compartido.\n\n**Criterio:** Con dos mancomunidades sembradas, una consulta sin tenant activo no devuelve datos.","x":540,"y":1640,"width":460,"height":240},
+		{"id":"subsub1_3_1","type":"text","text":"#### 1.3.1\n\nTenantContext y resolucion de la mancomunidad activa.\n\n**Criterio:** Una llamada a /api/v1 sin mancomunidad activa no devuelve filas y deja constancia en el log.","x":1080,"y":1640,"width":460,"height":220},
+		{"id":"subsub1_3_2","type":"text","text":"#### 1.3.2\n\nFiltro base de aislamiento y seed de demo-b con un profesor compartido.\n\n**Criterio:** El seed crea un profesor con pertenencia en demo-a y demo-b; sin tenant activo la consulta devuelve cero filas.","x":1080,"y":1900,"width":460,"height":240},
+		{"id":"sub1_4","type":"text","text":"### 1.4\n\nAngular 22 con proxy a /api y /actuator, home que consume el health y README de arranque.\n\n**Criterio:** npm start sirve la home, muestra el estado del backend y el README arranca en tres comandos.","x":540,"y":2180,"width":460,"height":220},
+		{"id":"subsub1_4_1","type":"text","text":"#### 1.4.1\n\nProyecto Angular 22 con SCSS, routing y standalone, y proxy hacia /api y /actuator.\n\n**Criterio:** npm start sirve la aplicacion y las rutas /api/v1 y /actuator llegan al backend.","x":1080,"y":2180,"width":460,"height":220},
+		{"id":"subsub1_4_2","type":"text","text":"#### 1.4.2\n\nHome que consume el health y README con arranque en tres comandos.\n\n**Criterio:** Con el backend parado la home muestra DOWN; al levantarlo pasa a UP sin recargar a mano.","x":1080,"y":2440,"width":460,"height":220},
+		{"id":"sub1_5","type":"text","text":"### 1.5\n\nPipeline de GitHub Actions: build y tests de backend y frontend, lint, validacion de migraciones Flyway y publicacion de imagenes Docker.\n\n**Criterio:** Un PR a main ejecuta el pipeline en verde y bloquea el merge si falla.","x":540,"y":2700,"width":460,"height":240},
+		{"id":"subsub1_5_1","type":"text","text":"#### 1.5.1\n\nJobs de build y tests de backend y validacion de migraciones Flyway.\n\n**Criterio:** Un PR con un test de backend que falla bloquea el job; con la suite en verde, Flyway valida la migracion sin errores.","x":1080,"y":2700,"width":460,"height":240},
+		{"id":"subsub1_5_2","type":"text","text":"#### 1.5.2\n\nJobs de lint, tests y build de frontend y construccion de imagenes Docker sin publicar.\n\n**Criterio:** Un console.log nuevo hace fallar el job de lint y las imagenes se construyen sin aparecer en GHCR.","x":1080,"y":2980,"width":460,"height":220}
+	],
+	"edges":[
+		{"id":"e_phase_bullets1","fromNode":"phase1","fromSide":"bottom","toNode":"bullets1","toSide":"top"},
+		{"id":"e_phase_accept1","fromNode":"phase1","fromSide":"right","toNode":"accept1","toSide":"left"},
+		{"id":"e_bullets_sub1_1","fromNode":"bullets1","fromSide":"right","toNode":"sub1_1","toSide":"left"},
+		{"id":"e_sub1_1_subsub1_1_1","fromNode":"sub1_1","fromSide":"right","toNode":"subsub1_1_1","toSide":"left"},
+		{"id":"e_sub1_2_subsub1_2_1","fromNode":"sub1_2","fromSide":"right","toNode":"subsub1_2_1","toSide":"left"},
+		{"id":"e_sub1_3_subsub1_3_1","fromNode":"sub1_3","fromSide":"right","toNode":"subsub1_3_1","toSide":"left"},
+		{"id":"e_sub1_4_subsub1_4_1","fromNode":"sub1_4","fromSide":"right","toNode":"subsub1_4_1","toSide":"left"},
+		{"id":"e_sub1_5_subsub1_5_1","fromNode":"sub1_5","fromSide":"right","toNode":"subsub1_5_1","toSide":"left"},
+		{"id":"d23b122e4b8e47cc","fromNode":"subsub1_1_1","fromSide":"bottom","toNode":"subsub1_1_2","toSide":"top"},
+		{"id":"dd179ac1d6fa66ce","fromNode":"subsub1_2_1","fromSide":"bottom","toNode":"subsub1_2_2","toSide":"top"},
+		{"id":"67224c1b413fd027","fromNode":"subsub1_2_2","fromSide":"bottom","toNode":"subsub1_2_3","toSide":"top"},
+		{"id":"7fb66b6a0af9b51f","fromNode":"subsub1_3_1","fromSide":"bottom","toNode":"subsub1_3_2","toSide":"top"},
+		{"id":"69b97428ce18b936","fromNode":"subsub1_4_1","fromSide":"bottom","toNode":"subsub1_4_2","toSide":"top"},
+		{"id":"98749c5634598402","fromNode":"subsub1_5_1","fromSide":"bottom","toNode":"subsub1_5_2","toSide":"top"},
+		{"id":"291b980e943ffd16","fromNode":"sub1_1","fromSide":"bottom","toNode":"sub1_2","toSide":"top"},
+		{"id":"e45082810c2ddee0","fromNode":"sub1_2","fromSide":"bottom","toNode":"sub1_3","toSide":"top"},
+		{"id":"7b6c98ebf5ab5dec","fromNode":"sub1_3","fromSide":"bottom","toNode":"sub1_4","toSide":"top"},
+		{"id":"15e926c194c87638","fromNode":"sub1_4","fromSide":"bottom","toNode":"sub1_5","toSide":"top"}
+	]
+}

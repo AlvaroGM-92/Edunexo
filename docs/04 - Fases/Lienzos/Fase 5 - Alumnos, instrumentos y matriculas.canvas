@@ -1,0 +1,37 @@
+{
+	"nodes":[
+		{"id":"phase5","type":"text","text":"# Fase 5 — Alumnos, matriculas y calificaciones\n\nEstado: Pendiente","x":0,"y":0,"width":460,"height":200},
+		{"id":"accept5","type":"text","text":"## Criterio de aceptacion\nen una mancomunidad con el modulo activo, un alumno se crea con dos instrumentos, se matricula en dos asignaturas, el profesor registra sus notas con la escala de cada asignatura y su ficha muestra todo; la administracion consulta las notas sin poder editarlas.","x":540,"y":0,"width":460,"height":220},
+		{"id":"bullets5","type":"text","text":"## Contenido\n- CRUD de alumnos y tutores.\n- Catalogo de instrumentos con sugerencias, creacion, renombrado, fusion y desactivacion, visible solo si el modulo esta activo.\n- Calculo de modulos.instrumentos a partir de las asignaturas activas y rechazo con 422 cuando este inactivo.\n- Matriculacion y baja con historico por curso; el centro del alumno debe estar entre los centros de la asignatura, sin columna nueva en la matricula; la baja excluye de listas futuras sin borrar asistencias y la reactivacion reincorpora.\n- Evaluaciones configurables por curso escolar, con nombre, orden y fechas.\n- Cuaderno de notas por asignatura y evaluacion: valor numerico u opcion alfanumerica segun la escala.\n- Ficha del alumno con asignaturas, instrumentos condicionales y calificaciones.\n- Filtros por centro, instrumento y estado.\n- Tests de normalizacion, limites, matriculas duplicadas, baja/reactivacion, modulo inactivo, escalas, opciones, evaluaciones y aislamiento de calificaciones.","x":0,"y":260,"width":460,"height":710},
+		{"id":"subsub5_1_1","type":"text","text":"#### 5.1.1\n\nCRUD de alumnos y tutores con centro obligatorio.\n\n**Criterio:** El alta guarda el centroId del alumno y sus tutores; la ficha refleja los datos editados despues de guardar.","x":1080,"y":260,"width":460,"height":220},
+		{"id":"sub5_1","type":"text","text":"### 5.1\n\nAlumnos y tutores: CRUD, busqueda y filtros por centro y estado.\n\n**Criterio:** Un alumno se crea con sus tutores y se edita despues desde su ficha.","x":540,"y":260,"width":460,"height":220},
+		{"id":"subsub5_1_2","type":"text","text":"#### 5.1.2\n\nBusqueda y filtros por centro, instrumento y estado.\n\n**Criterio:** La lista filtra por los tres criterios sin mezclar mancomunidades.","x":1080,"y":520,"width":460,"height":180},
+		{"id":"sub5_2","type":"text","text":"### 5.2\n\nCatalogo de instrumentos: sugerencias, creacion, renombrado, fusion y desactivacion, solo con el modulo activo.\n\n**Criterio:** Fusionar dos instrumentos mueve sus asociaciones y no deja duplicados; con el modulo inactivo, la API responde 422 y no borra datos.","x":540,"y":740,"width":460,"height":260},
+		{"id":"subsub5_2_1","type":"text","text":"#### 5.2.1\n\nCatalogo con sugerencias y alta solo con el modulo activo.\n\n**Criterio:** Con modulos.instrumentos = false, GET /configuracion omite la seccion y el alta responde 422 sin crear filas.","x":1080,"y":740,"width":460,"height":240},
+		{"id":"subsub5_2_2","type":"text","text":"#### 5.2.2\n\nFusion de instrumentos, renombrado y desactivacion.\n\n**Criterio:** Tras fusionar Violin en Violonchelo, las matriculas migran y GET /instrumentos devuelve una sola fila con ese nombre.","x":1080,"y":1020,"width":460,"height":220},
+		{"id":"sub5_3","type":"text","text":"### 5.3\n\nMatriculas y ficha: alta, baja, reactivacion, historico por curso y vista con asignaturas e instrumentos condicionales.\n\n**Criterio:** Un alumno con dos instrumentos y dos matriculas muestra todo en su ficha; cada asignatura incluye el centro del alumno; al darlo de baja sale de las listas futuras sin perder su asistencia y al reactivarlo vuelve; sin modulo activo, la seccion de instrumentos no aparece.","x":540,"y":1280,"width":460,"height":340},
+		{"id":"subsub5_3_1","type":"text","text":"#### 5.3.1\n\nAlta, baja y reactivacion con historico por curso.\n\n**Criterio:** El centro del alumno debe estar entre los centros de la asignatura; la baja excluye de listas futuras sin borrar asistencia.","x":1080,"y":1280,"width":460,"height":220},
+		{"id":"subsub5_3_2","type":"text","text":"#### 5.3.2\n\nFicha con asignaturas, instrumentos condicionales y validaciones de matricula.\n\n**Criterio:** La ficha de un alumno con dos matriculas muestra sus asignaturas e instrumentos; una segunda matricula en la misma asignatura responde 409.","x":1080,"y":1540,"width":460,"height":240},
+		{"id":"sub5_4","type":"text","text":"### 5.4\n\nEvaluaciones y calificaciones: evaluaciones por curso, cuaderno numerico y alfanumerico, ficha del alumno y consulta administrativa.\n\n**Criterio:** Un profesor registra una nota numerica y otra alfanumerica en dos asignaturas del mismo alumno; la administracion las ve en la ficha y el profesor no puede calificar una asignatura que no imparte.","x":540,"y":1820,"width":460,"height":320},
+		{"id":"subsub5_4_1","type":"text","text":"#### 5.4.1\n\nEvaluaciones configurables por curso escolar con nombre, orden y fechas.\n\n**Criterio:** Crear dos evaluaciones con el mismo nombre en un curso responde 409 y una con fechas invertidas responde 422.","x":1080,"y":1820,"width":460,"height":240},
+		{"id":"subsub5_4_2","type":"text","text":"#### 5.4.2\n\nCuaderno numerico y alfanumerico por asignatura y evaluacion.\n\n**Criterio:** Cada nota respeta la escala de su asignatura y una nota duplicada responde 409.","x":1080,"y":2100,"width":460,"height":220},
+		{"id":"subsub5_4_3","type":"text","text":"#### 5.4.3\n\nFicha del alumno y consulta administrativa sin edicion.\n\n**Criterio:** La ficha muestra las notas de ambas escalas; un profesor sin asignacion en la asignatura recibe 403 al intentar calificar.","x":1080,"y":2360,"width":460,"height":220}
+	],
+	"edges":[
+		{"id":"e_phase_bullets5","fromNode":"phase5","fromSide":"bottom","toNode":"bullets5","toSide":"top"},
+		{"id":"e_phase_accept5","fromNode":"phase5","fromSide":"right","toNode":"accept5","toSide":"left"},
+		{"id":"e_bullets_sub5_1","fromNode":"bullets5","fromSide":"right","toNode":"sub5_1","toSide":"left"},
+		{"id":"e_sub5_1_subsub5_1_1","fromNode":"sub5_1","fromSide":"right","toNode":"subsub5_1_1","toSide":"left"},
+		{"id":"e_sub5_2_subsub5_2_1","fromNode":"sub5_2","fromSide":"right","toNode":"subsub5_2_1","toSide":"left"},
+		{"id":"e_sub5_3_subsub5_3_1","fromNode":"sub5_3","fromSide":"right","toNode":"subsub5_3_1","toSide":"left"},
+		{"id":"e_sub5_4_subsub5_4_1","fromNode":"sub5_4","fromSide":"right","toNode":"subsub5_4_1","toSide":"left"},
+		{"id":"30a51164fb97dac6","fromNode":"subsub5_1_1","fromSide":"bottom","toNode":"subsub5_1_2","toSide":"top"},
+		{"id":"972a3c4191c8c0c5","fromNode":"sub5_1","fromSide":"bottom","toNode":"sub5_2","toSide":"top"},
+		{"id":"d0b92b1831ff10d8","fromNode":"subsub5_2_1","fromSide":"bottom","toNode":"subsub5_2_2","toSide":"top"},
+		{"id":"b2590abc696b46c6","fromNode":"sub5_2","fromSide":"bottom","toNode":"sub5_3","toSide":"top"},
+		{"id":"edf356c9a79cd37d","fromNode":"subsub5_3_1","fromSide":"bottom","toNode":"subsub5_3_2","toSide":"top"},
+		{"id":"6fd69d6998693425","fromNode":"sub5_3","fromSide":"bottom","toNode":"sub5_4","toSide":"top"},
+		{"id":"5c42497bda46f612","fromNode":"subsub5_4_1","fromSide":"bottom","toNode":"subsub5_4_2","toSide":"top"},
+		{"id":"114f2e298e50c734","fromNode":"subsub5_4_2","fromSide":"bottom","toNode":"subsub5_4_3","toSide":"top"}
+	]
+}

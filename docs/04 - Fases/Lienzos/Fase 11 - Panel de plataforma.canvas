@@ -1,0 +1,35 @@
+{
+	"nodes":[
+		{"id":"phase11","type":"text","text":"# Fase 11 — Panel de plataforma\n\nEstado: Pendiente","x":0,"y":0,"width":460,"height":160},
+		{"id":"bullets11","type":"text","text":"## Contenido\n- Rol SUPERADMIN y acceso separado del panel.\n- Listado de mancomunidades con estado, tipo y metricas bajo demanda (centros, usuarios y alumnos activos).\n- Alta de mancomunidad con tipo, primer administrador y curso inicial en una transaccion.\n- Edicion de nombre, tipo y duracion maxima de franja con motivo y auditoria; el codigo no se modifica.\n- Suspension y reactivacion con bloqueo de login y refresh.\n- Soporte de cuentas: busqueda global, reset con cambio obligatorio, activacion o desactivacion y cambio de rol, con motivo.\n- Cambio de email iniciado por soporte con motivo y doble confirmacion; el soporte no puede confirmar la direccion.\n- Bootstrap del primer SUPERADMIN por comando auditado, sin credencial sembrada y sin endpoint HTTP.\n- Auditoria de altas, ediciones, suspensiones, reactivaciones y acciones de soporte.\n- Tests de que un administrador de mancomunidad no accede al panel y de que el panel no lee datos academicos.","x":0,"y":203,"width":460,"height":737},
+		{"id":"accept11","type":"text","text":"## Criterio de aceptacion\nun SUPERADMIN se crea por el comando de bootstrap, crea una mancomunidad nueva, comprueba que su administrador puede entrar en ella y la suspende sin afectar a las demas; ademas, desde el soporte resuelve una cuenta bloqueada sin acceder a sus datos academicos.","x":540,"y":0,"width":460,"height":240},
+		{"id":"sub11_1","type":"text","text":"### 11.1\n\nRol SUPERADMIN, acceso separado, alta con tipo, primer administrador y curso inicial, suspension y reactivacion.\n\n**Criterio:** Un SUPERADMIN crea una mancomunidad, su administrador entra y la suspension bloquea login y refresh solo en ella.","x":540,"y":280,"width":460,"height":260},
+		{"id":"subsub11_1_1","type":"text","text":"#### 11.1.1\n\nRol SUPERADMIN, acceso separado y alta transaccional con tipo, primer administrador y curso inicial.\n\n**Criterio:** El administrador creado entra y puede operar en su mancomunidad.","x":1080,"y":280,"width":460,"height":220},
+		{"id":"subsub11_1_2","type":"text","text":"#### 11.1.2\n\nSuspension y reactivacion con bloqueo de login y refresh.\n\n**Criterio:** La suspension bloquea solo esa mancomunidad y la reactivacion la restaura.","x":1080,"y":540,"width":460,"height":220},
+		{"id":"sub11_2","type":"text","text":"### 11.2\n\nMetricas bajo demanda, edicion de tipo y duracion maxima con motivo, y auditoria de altas, cambios, suspensiones y reactivaciones.\n\n**Criterio:** El panel muestra centros, usuarios y alumnos activos sin leer datos academicos y cada accion queda auditada.","x":540,"y":800,"width":460,"height":260},
+		{"id":"subsub11_2_1","type":"text","text":"#### 11.2.1\n\nMetricas bajo demanda de centros, usuarios y alumnos activos.\n\n**Criterio:** Las metricas salen de consultas agregadas y el panel no expone ningun endpoint de datos academicos.","x":1080,"y":800,"width":460,"height":240},
+		{"id":"subsub11_2_2","type":"text","text":"#### 11.2.2\n\nEdicion de tipo y duracion maxima con motivo, y auditoria de acciones.\n\n**Criterio:** Editar la duracion maxima con motivo actualiza el valor y escribe una fila de auditoria; cambiar el codigo responde 422.","x":1080,"y":1080,"width":460,"height":240},
+		{"id":"sub11_3","type":"text","text":"### 11.3\n\nSoporte de cuentas de cualquier mancomunidad: busqueda, reset, activacion, desactivacion y cambio de rol, con motivo y auditoria.\n\n**Criterio:** El SUPERADMIN resuelve una cuenta bloqueada de un administrador sin ver ni tocar sus datos academicos.","x":540,"y":1360,"width":460,"height":260},
+		{"id":"subsub11_3_1","type":"text","text":"#### 11.3.1\n\nBusqueda global de cuentas y reset con cambio obligatorio.\n\n**Criterio:** El soporte localiza una cuenta de demo-a, resetea su contrasena y la cuenta queda con cambio obligatorio sin mostrar sus notas.","x":1080,"y":1360,"width":460,"height":240},
+		{"id":"subsub11_3_2","type":"text","text":"#### 11.3.2\n\nActivacion, desactivacion y cambio de rol con motivo y auditoria.\n\n**Criterio:** Cada cambio queda registrado con el motivo que lo justifica.","x":1080,"y":1640,"width":460,"height":220},
+		{"id":"sub11_4","type":"text","text":"### 11.4\n\nComando --bootstrap-superadmin, cambio de email iniciado por soporte y auditoria ALTA_SUPERADMIN.\n\n**Criterio:** El primer superadministrador se crea sin contrasena sembrada, el comando es idempotente y el cambio de email no se aplica hasta confirmar la direccion nueva.","x":540,"y":1900,"width":460,"height":260},
+		{"id":"subsub11_4_1","type":"text","text":"#### 11.4.1\n\nComando --bootstrap-superadmin idempotente, sin contrasena sembrada ni endpoint HTTP.\n\n**Criterio:** El comando crea el primer SUPERADMIN y repetirlo no duplica la cuenta.","x":1080,"y":1900,"width":460,"height":220},
+		{"id":"subsub11_4_2","type":"text","text":"#### 11.4.2\n\nCambio de email iniciado por soporte con doble confirmacion.\n\n**Criterio:** El cambio de email queda pendiente hasta que el titular confirma la direccion nueva; el soporte no recibe ese enlace.","x":1080,"y":2160,"width":460,"height":240}
+	],
+	"edges":[
+		{"id":"e_phase_bullets11","fromNode":"phase11","fromSide":"bottom","toNode":"bullets11","toSide":"top"},
+		{"id":"e_phase_accept11","fromNode":"phase11","fromSide":"right","toNode":"accept11","toSide":"left"},
+		{"id":"e_bullets_sub11_1","fromNode":"bullets11","fromSide":"right","toNode":"sub11_1","toSide":"left"},
+		{"id":"e_sub11_1_subsub11_1_1","fromNode":"sub11_1","fromSide":"right","toNode":"subsub11_1_1","toSide":"left"},
+		{"id":"e_sub11_2_subsub11_2_1","fromNode":"sub11_2","fromSide":"right","toNode":"subsub11_2_1","toSide":"left"},
+		{"id":"e_sub11_3_subsub11_3_1","fromNode":"sub11_3","fromSide":"right","toNode":"subsub11_3_1","toSide":"left"},
+		{"id":"e_sub11_4_subsub11_4_1","fromNode":"sub11_4","fromSide":"right","toNode":"subsub11_4_1","toSide":"left"},
+		{"id":"1126c7234cdf6777","fromNode":"sub11_1","fromSide":"bottom","toNode":"sub11_2","toSide":"top"},
+		{"id":"00e10f7349642d39","fromNode":"sub11_2","fromSide":"bottom","toNode":"sub11_3","toSide":"top"},
+		{"id":"19108604dc09eb41","fromNode":"sub11_3","fromSide":"bottom","toNode":"sub11_4","toSide":"top"},
+		{"id":"2c83e53a861dddaf","fromNode":"subsub11_1_1","fromSide":"bottom","toNode":"subsub11_1_2","toSide":"top"},
+		{"id":"7624451fc496b765","fromNode":"subsub11_2_1","fromSide":"bottom","toNode":"subsub11_2_2","toSide":"top"},
+		{"id":"c2e30144199379d3","fromNode":"subsub11_3_1","fromSide":"bottom","toNode":"subsub11_3_2","toSide":"top"},
+		{"id":"7631cb5550c38f44","fromNode":"subsub11_4_1","fromSide":"bottom","toNode":"subsub11_4_2","toSide":"top"}
+	]
+}

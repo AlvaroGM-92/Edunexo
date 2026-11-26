@@ -1,0 +1,31 @@
+{
+	"nodes":[
+		{"id":"phase10","type":"text","text":"# Fase 10 — Calidad, pruebas y despliegue\n\nEstado: Pendiente","x":0,"y":0,"width":460,"height":160},
+		{"id":"accept10","type":"text","text":"## Criterio de aceptacion\nla aplicacion se levanta desde cero con Docker Compose, pasa los tests y la documentacion esta al dia.","x":540,"y":0,"width":460,"height":180},
+		{"id":"bullets10","type":"text","text":"## Contenido\n- Revision de seguridad y validaciones.\n- Tests de integracion con Testcontainers.\n- Accesibilidad y responsive.\n- OpenAPI y README definitivos.\n- Dockerfiles, Compose de produccion, copia diaria cifrada con retencion y prueba de restauracion trimestral.\n- Proceso programado de purga por retencion (matricula + 2 anos), por mancomunidad, con purga_at/purgada_at y contadores anonimizados en resumen_asistencia.\n- Revision de rendimiento (indices con EXPLAIN), concurrencia (version/409) y dependencias.","x":0,"y":220,"width":460,"height":440},
+		{"id":"sub10_1","type":"text","text":"### 10.1\n\nRevision de seguridad y validaciones, tests de integracion con Testcontainers y cobertura de permisos y aislamiento.\n\n**Criterio:** La suite completa pasa en verde y cada flujo critico se prueba con dos mancomunidades.","x":540,"y":220,"width":460,"height":240},
+		{"id":"subsub10_1_1","type":"text","text":"#### 10.1.1\n\nRevision de validaciones, permisos y aislamiento con dos mancomunidades.\n\n**Criterio:** Cada flujo critico tiene un test que demuestra que A no lee datos de B.","x":1080,"y":220,"width":460,"height":220},
+		{"id":"subsub10_1_2","type":"text","text":"#### 10.1.2\n\nTests de integracion con Testcontainers MySQL y cobertura de ramas de negocio.\n\n**Criterio:** La suite incluye un test que lee un recurso de A con un usuario de B y falla si se elimina el filtro de tenant.","x":1080,"y":480,"width":460,"height":240},
+		{"id":"sub10_2","type":"text","text":"### 10.2\n\nDockerfiles, Compose de produccion, copia diaria cifrada (30 dias + 12 mensuales), restauracion trimestral, script de exportacion por mancomunidad y proceso de purga por retencion.\n\n**Criterio:** El entorno se levanta desde cero con Docker Compose, una copia se restaura en staging y la purga deja solo contadores agregados.","x":540,"y":760,"width":460,"height":280},
+		{"id":"subsub10_2_1","type":"text","text":"#### 10.2.1\n\nDockerfiles y Compose de produccion, sin seed de demo.\n\n**Criterio:** docker compose up -d sobre un volumen vacio levanta MySQL y la API sin sembrar demo-a ni demo-b.","x":1080,"y":760,"width":460,"height":240},
+		{"id":"subsub10_2_2","type":"text","text":"#### 10.2.2\n\nCopia cifrada diaria, retencion, restauracion en staging y exportacion por tenant.\n\n**Criterio:** La copia se restaura en staging y la exportacion de demo-a no contiene ningun registro de demo-b.","x":1080,"y":1040,"width":460,"height":240},
+		{"id":"subsub10_2_3","type":"text","text":"#### 10.2.3\n\nProceso programado de purga por retencion con contadores anonimizados.\n\n**Criterio:** La purga elimina las matriculas con mas de 2 anos y deja solo contadores agregados.","x":1080,"y":1320,"width":460,"height":220},
+		{"id":"sub10_3","type":"text","text":"### 10.3\n\nOpenAPI, README definitivo, accesibilidad, responsive y revision de dependencias.\n\n**Criterio:** La documentacion esta al dia y la aplicacion se usa con teclado y en movil y escritorio.","x":540,"y":1580,"width":460,"height":220},
+		{"id":"subsub10_3_1","type":"text","text":"#### 10.3.1\n\nOpenAPI y README definitivos con los comandos reales.\n\n**Criterio:** El README contiene los comandos ejecutados en la Fase 1 y el OpenAPI lista todas las rutas del contrato sin TODO.","x":1080,"y":1580,"width":460,"height":240},
+		{"id":"subsub10_3_2","type":"text","text":"#### 10.3.2\n\nAccesibilidad WCAG 2.2 AA, responsive y revision de dependencias.\n\n**Criterio:** El recorrido login → lista → ficha → guardado se hace sin raton a 390 px y 1440 px, y Lighthouse Accessibilidad supera 90.","x":1080,"y":1860,"width":460,"height":240}
+	],
+	"edges":[
+		{"id":"e_phase_bullets10","fromNode":"phase10","fromSide":"bottom","toNode":"bullets10","toSide":"top"},
+		{"id":"e_phase_accept10","fromNode":"phase10","fromSide":"right","toNode":"accept10","toSide":"left"},
+		{"id":"e_bullets_sub10_1","fromNode":"bullets10","fromSide":"right","toNode":"sub10_1","toSide":"left"},
+		{"id":"e_sub10_1_subsub10_1_1","fromNode":"sub10_1","fromSide":"right","toNode":"subsub10_1_1","toSide":"left"},
+		{"id":"e_sub10_2_subsub10_2_1","fromNode":"sub10_2","fromSide":"right","toNode":"subsub10_2_1","toSide":"left"},
+		{"id":"e_sub10_3_subsub10_3_1","fromNode":"sub10_3","fromSide":"right","toNode":"subsub10_3_1","toSide":"left"},
+		{"id":"00e41c79701ff5d9","fromNode":"sub10_1","fromSide":"bottom","toNode":"sub10_2","toSide":"top"},
+		{"id":"aab2a088cf32fad5","fromNode":"sub10_2","fromSide":"bottom","toNode":"sub10_3","toSide":"top"},
+		{"id":"a96d2dff211b5f9a","fromNode":"subsub10_1_1","fromSide":"bottom","toNode":"subsub10_1_2","toSide":"top"},
+		{"id":"8135490040bd992b","fromNode":"subsub10_2_1","fromSide":"bottom","toNode":"subsub10_2_2","toSide":"top"},
+		{"id":"5de46a63046e8f22","fromNode":"subsub10_2_2","fromSide":"bottom","toNode":"subsub10_2_3","toSide":"top"},
+		{"id":"72695d7329441eff","fromNode":"subsub10_3_1","fromSide":"bottom","toNode":"subsub10_3_2","toSide":"top"}
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"phase13","type":"text","text":"# Fase 13 — PWA y modo sin conexion\n\nEstado: Pendiente","x":0,"y":0,"width":460,"height":160},
+		{"id":"accept13","type":"text","text":"## Criterio de aceptacion\ncon el movil en modo avion, el profesor abre la app instalada, ficha la entrada y ve el aviso de pendiente; al recuperar cobertura el fichaje sube una sola vez y aparece en el panel con su origen.","x":540,"y":0,"width":460,"height":200},
+		{"id":"bullets13","type":"text","text":"## Contenido\n- Instalacion desde enlace en Android e iOS, sin tiendas.\n- Cacheado de la aplicacion y actualizacion automatica al abrir.\n- Cola local de fichajes en IndexedDB con idempotencia por UUID.\n- Sincronizacion al recuperar cobertura y marca visible de pendiente.\n- Pruebas en dispositivos reales, incluida la instalacion desde Safari.","x":0,"y":240,"width":460,"height":360},
+		{"id":"sub13_1","type":"text","text":"### 13.1\n\nManifiesto, service worker, instalacion desde enlace y actualizacion al abrir.\n\n**Criterio:** La app se instala en Android y desde Safari en iOS, y al abrir toma la version nueva.","x":540,"y":240,"width":460,"height":220},
+		{"id":"subsub13_1_1","type":"text","text":"#### 13.1.1\n\nManifiesto y service worker con cacheado de la aplicacion.\n\n**Criterio:** Los recursos se sirven desde cache despues de la primera visita.","x":1080,"y":240,"width":460,"height":220},
+		{"id":"subsub13_1_2","type":"text","text":"#### 13.1.2\n\nInstalacion desde enlace en Android y desde Safari en iOS, sin tiendas.\n\n**Criterio:** El icono aparece en el launcher de Android y en la pantalla de inicio de iOS sin tienda; al publicar v2 se carga v2 sin reinstalar.","x":1080,"y":500,"width":460,"height":240},
+		{"id":"sub13_2","type":"text","text":"### 13.2\n\nCola offline en IndexedDB con idempotencia por UUID y sincronizacion al recuperar cobertura.\n\n**Criterio:** En modo avion se ficha, queda marcado como pendiente y al volver la conexion sube una sola vez.","x":540,"y":780,"width":460,"height":240},
+		{"id":"subsub13_2_1","type":"text","text":"#### 13.2.1\n\nCola local en IndexedDB con idempotencia por UUID.\n\n**Criterio:** Con el movil en modo avion, el fichaje se guarda en IndexedDB con un UUID y aparece marcado como pendiente.","x":1080,"y":780,"width":460,"height":220},
+		{"id":"subsub13_2_2","type":"text","text":"#### 13.2.2\n\nSincronizacion al recuperar cobertura y marca visible de pendiente.\n\n**Criterio:** Al volver la cobertura, la cola envia el fichaje una sola vez: los pendientes bajan a 0 y el servidor no crea duplicado.","x":1080,"y":1040,"width":460,"height":240},
+		{"id":"sub13_3","type":"text","text":"### 13.3\n\nPruebas en dispositivos reales y visualizacion del origen del fichaje en el panel.\n\n**Criterio:** El ciclo completo en un movil real no genera duplicados y el panel distingue los fichajes offline.","x":540,"y":1320,"width":460,"height":220},
+		{"id":"subsub13_3_1","type":"text","text":"#### 13.3.1\n\nPruebas en dispositivos reales con el ciclo completo.\n\n**Criterio:** En el movil real, entrada + salida + sincronizacion generan 2 filas en fichaje; repetir la sincronizacion no anade filas.","x":1080,"y":1320,"width":460,"height":220},
+		{"id":"subsub13_3_2","type":"text","text":"#### 13.3.2\n\nOrigen del fichaje visible en el panel de administracion.\n\n**Criterio:** El panel muestra el origen OFFLINE en el fichaje sincronizado y ONLINE en el realizado con cobertura.","x":1080,"y":1580,"width":460,"height":220}
+	],
+	"edges":[
+		{"id":"e_phase_bullets13","fromNode":"phase13","fromSide":"bottom","toNode":"bullets13","toSide":"top"},
+		{"id":"e_phase_accept13","fromNode":"phase13","fromSide":"right","toNode":"accept13","toSide":"left"},
+		{"id":"e_bullets_sub13_1","fromNode":"bullets13","fromSide":"right","toNode":"sub13_1","toSide":"left"},
+		{"id":"e_sub13_1_subsub13_1_1","fromNode":"sub13_1","fromSide":"right","toNode":"subsub13_1_1","toSide":"left"},
+		{"id":"e_sub13_2_subsub13_2_1","fromNode":"sub13_2","fromSide":"right","toNode":"subsub13_2_1","toSide":"left"},
+		{"id":"e_sub13_3_subsub13_3_1","fromNode":"sub13_3","fromSide":"right","toNode":"subsub13_3_1","toSide":"left"},
+		{"id":"27476c9278343e12","fromNode":"sub13_1","fromSide":"bottom","toNode":"sub13_2","toSide":"top"},
+		{"id":"db69b40605bff138","fromNode":"sub13_2","fromSide":"bottom","toNode":"sub13_3","toSide":"top"},
+		{"id":"fa34f0272d61d185","fromNode":"subsub13_1_1","fromSide":"bottom","toNode":"subsub13_1_2","toSide":"top"},
+		{"id":"fded760f30bb7b1c","fromNode":"subsub13_2_1","fromSide":"bottom","toNode":"subsub13_2_2","toSide":"top"},
+		{"id":"e3dd32323bdf3444","fromNode":"subsub13_3_1","fromSide":"bottom","toNode":"subsub13_3_2","toSide":"top"}
+	]
+}

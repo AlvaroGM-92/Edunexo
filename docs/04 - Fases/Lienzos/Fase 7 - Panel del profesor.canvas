@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"phase7","type":"text","text":"# Fase 7 — Panel del profesor\n\nEstado: Pendiente","x":0,"y":0,"width":460,"height":160},
+		{"id":"accept7","type":"text","text":"## Criterio de aceptacion\nun profesor ve solo su actividad y llega a un alumno en dos clics.","x":540,"y":0,"width":460,"height":140},
+		{"id":"bullets7","type":"text","text":"## Contenido\n- Dashboard con resumen de asignaturas, alumnos y franjas.\n- «Mi horario» en rejilla y «mis asignaturas».\n- Rejilla de solo lectura de los grupos donde imparte.\n- «Mis alumnos» con busqueda y filtros.\n- Navegacion desde el horario a la asignatura y al alumno.\n- Tests de aislamiento entre profesores.","x":0,"y":200,"width":460,"height":310},
+		{"id":"sub7_1","type":"text","text":"### 7.1\n\nDashboard del profesor: resumen de asignaturas, alumnos y franjas, y accesos directos a «mis asignaturas», «mi horario» y «mis alumnos».\n\n**Criterio:** El profesor entra y ve solo su resumen, sin datos de otro profesor.","x":540,"y":200,"width":460,"height":240},
+		{"id":"subsub7_1_1","type":"text","text":"#### 7.1.1\n\nResumen de asignaturas, alumnos y franjas del profesor.\n\n**Criterio:** GET /dashboard devuelve solo las asignaturas del profesor autenticado; forzar otro ID en la query no cambia el resultado.","x":1080,"y":200,"width":460,"height":240},
+		{"id":"subsub7_1_2","type":"text","text":"#### 7.1.2\n\nAccesos directos a «mis asignaturas», «mi horario» y «mis alumnos».\n\n**Criterio:** Cada acceso abre su vista con el filtro de profesor aplicado; forzar el ID de otro profesor en la URL devuelve 404.","x":1080,"y":480,"width":460,"height":240},
+		{"id":"sub7_2","type":"text","text":"### 7.2\n\n«Mi horario» y «mis asignaturas»: rejilla semanal propia, lista de asignaturas que imparte y rejilla de solo lectura de los grupos donde imparte.\n\n**Criterio:** El profesor consulta su horario y sus asignaturas, y la rejilla de sus grupos es de solo lectura.","x":540,"y":760,"width":460,"height":260},
+		{"id":"subsub7_2_1","type":"text","text":"#### 7.2.1\n\n«Mi horario» en rejilla semanal propia.\n\n**Criterio:** La rejilla muestra solo las franjas del profesor con su centro y municipio.","x":1080,"y":760,"width":460,"height":180},
+		{"id":"subsub7_2_2","type":"text","text":"#### 7.2.2\n\n«Mis asignaturas» con sus centros y rejilla de grupos en solo lectura.\n\n**Criterio:** Una asignatura impartida en dos centros aparece una sola vez con sus dos centros y la rejilla de grupo no ofrece edicion.","x":1080,"y":980,"width":460,"height":240},
+		{"id":"sub7_3","type":"text","text":"### 7.3\n\n«Mis alumnos» y navegacion cruzada: listado con busqueda y filtros, ficha del alumno y navegacion desde el horario a la asignatura y al alumno.\n\n**Criterio:** El profesor encuentra un alumno con busqueda o filtros y llega a su ficha desde el horario en dos clics, sin ver alumnos de asignaturas que no imparte.","x":540,"y":1260,"width":460,"height":280},
+		{"id":"subsub7_3_1","type":"text","text":"#### 7.3.1\n\n«Mis alumnos» con busqueda y filtros.\n\n**Criterio:** La lista incluye solo alumnos de asignaturas que imparte el profesor.","x":1080,"y":1260,"width":460,"height":180},
+		{"id":"subsub7_3_2","type":"text","text":"#### 7.3.2\n\nNavegacion cruzada desde el horario a la asignatura y al alumno.\n\n**Criterio:** Desde una franja se abre la ficha del alumno en dos clics; un alumno de otra asignatura no aparece en la busqueda.","x":1080,"y":1480,"width":460,"height":240}
+	],
+	"edges":[
+		{"id":"e_phase_bullets7","fromNode":"phase7","fromSide":"bottom","toNode":"bullets7","toSide":"top"},
+		{"id":"e_phase_accept7","fromNode":"phase7","fromSide":"right","toNode":"accept7","toSide":"left"},
+		{"id":"e_bullets_sub7_1","fromNode":"bullets7","fromSide":"right","toNode":"sub7_1","toSide":"left"},
+		{"id":"e_sub7_1_subsub7_1_1","fromNode":"sub7_1","fromSide":"right","toNode":"subsub7_1_1","toSide":"left"},
+		{"id":"e_sub7_2_subsub7_2_1","fromNode":"sub7_2","fromSide":"right","toNode":"subsub7_2_1","toSide":"left"},
+		{"id":"e_sub7_3_subsub7_3_1","fromNode":"sub7_3","fromSide":"right","toNode":"subsub7_3_1","toSide":"left"},
+		{"id":"2ca868753b31c604","fromNode":"subsub7_1_1","fromSide":"bottom","toNode":"subsub7_1_2","toSide":"top"},
+		{"id":"e1c3b63a82988baf","fromNode":"sub7_1","fromSide":"bottom","toNode":"sub7_2","toSide":"top"},
+		{"id":"508bf587abe3b7f6","fromNode":"subsub7_2_1","fromSide":"bottom","toNode":"subsub7_2_2","toSide":"top"},
+		{"id":"819dd2ac61a7721e","fromNode":"sub7_2","fromSide":"bottom","toNode":"sub7_3","toSide":"top"},
+		{"id":"9406a7be33753f0f","fromNode":"subsub7_3_1","fromSide":"bottom","toNode":"subsub7_3_2","toSide":"top"}
+	]
+}

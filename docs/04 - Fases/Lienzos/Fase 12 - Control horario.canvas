@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"phase12","type":"text","text":"# Fase 12 — Control horario\n\nEstado: Pendiente","x":0,"y":0,"width":460,"height":160},
+		{"id":"accept12","type":"text","text":"## Criterio de aceptacion\nun profesor ficha entrada y salida desde el navegador del centro; la administracion ve el total mensual, corrige una salida olvidada con motivo y la correccion queda registrada sin borrar el fichaje original.","x":540,"y":0,"width":460,"height":200},
+		{"id":"bullets12","type":"text","text":"## Contenido\n- Entidad fichaje append-only con hora del servidor y centro.\n- Pantalla de entrada, salida e historial propio.\n- Panel de administracion con resumen mensual, incidencias y exportacion CSV.\n- Correccion y anulacion con motivo y auditoria.\n- Retencion de 4 anos y consulta del trabajador.\n- Tests de jornada abierta, doble entrada, correccion y aislamiento entre mancomunidades.","x":0,"y":240,"width":460,"height":340},
+		{"id":"sub12_1","type":"text","text":"### 12.1\n\nEntidad fichaje append-only, pantalla de entrada y salida e historial propio.\n\n**Criterio:** Un profesor ficha con la hora del servidor y ve su jornada abierta y su historial.","x":540,"y":240,"width":460,"height":220},
+		{"id":"subsub12_1_1","type":"text","text":"#### 12.1.1\n\nEntidad fichaje append-only con hora del servidor y centro.\n\n**Criterio:** Cada fichaje guarda centro_id y hora_servidor; intentar sobrescribir una fila existente no la modifica.","x":1080,"y":240,"width":460,"height":240},
+		{"id":"subsub12_1_2","type":"text","text":"#### 12.1.2\n\nPantalla de entrada, salida e historial propio.\n\n**Criterio:** Al fichar salida se cierra la jornada abierta y el historial muestra entrada y salida con la hora del servidor.","x":1080,"y":520,"width":460,"height":220},
+		{"id":"sub12_2","type":"text","text":"### 12.2\n\nPanel de administracion, deteccion de incidencias y correcciones con motivo y auditoria.\n\n**Criterio:** La administracion corrige una salida olvidada con motivo y el fichaje original sigue visible.","x":540,"y":780,"width":460,"height":220},
+		{"id":"subsub12_2_1","type":"text","text":"#### 12.2.1\n\nDeteccion de jornada abierta y doble entrada.\n\n**Criterio:** Fichar entrada dos veces seguidas crea una segunda fila con tipo=INCIDENCIA en lugar de cerrar la jornada.","x":1080,"y":780,"width":460,"height":220},
+		{"id":"subsub12_2_2","type":"text","text":"#### 12.2.2\n\nCorreccion y anulacion con motivo y auditoria.\n\n**Criterio:** Tras corregir, fichaje tiene dos filas: la original intacta con su hora y la nueva con tipo=CORRECCION y el motivo.","x":1080,"y":1040,"width":460,"height":220},
+		{"id":"sub12_3","type":"text","text":"### 12.3\n\nResumen mensual, exportacion CSV y retencion de 4 anos.\n\n**Criterio:** El total mensual cuadra con los fichajes y la exportacion respeta el filtro por mancomunidad.","x":540,"y":1300,"width":460,"height":220},
+		{"id":"subsub12_3_1","type":"text","text":"#### 12.3.1\n\nResumen mensual y exportacion CSV.\n\n**Criterio:** El total de horas del mes coincide con la suma de jornadas y el CSV filtrado a demo-a no incluye fichajes de demo-b.","x":1080,"y":1300,"width":460,"height":220},
+		{"id":"subsub12_3_2","type":"text","text":"#### 12.3.2\n\nRetencion de 4 anos y consulta del trabajador.\n\n**Criterio:** Los fichajes antiguos se purgan segun retencion y el trabajador consulta los suyos.","x":1080,"y":1560,"width":460,"height":180}
+	],
+	"edges":[
+		{"id":"e_phase_bullets12","fromNode":"phase12","fromSide":"bottom","toNode":"bullets12","toSide":"top"},
+		{"id":"e_phase_accept12","fromNode":"phase12","fromSide":"right","toNode":"accept12","toSide":"left"},
+		{"id":"e_bullets_sub12_1","fromNode":"bullets12","fromSide":"right","toNode":"sub12_1","toSide":"left"},
+		{"id":"e_sub12_1_subsub12_1_1","fromNode":"sub12_1","fromSide":"right","toNode":"subsub12_1_1","toSide":"left"},
+		{"id":"e_sub12_2_subsub12_2_1","fromNode":"sub12_2","fromSide":"right","toNode":"subsub12_2_1","toSide":"left"},
+		{"id":"e_sub12_3_subsub12_3_1","fromNode":"sub12_3","fromSide":"right","toNode":"subsub12_3_1","toSide":"left"},
+		{"id":"3b25ce8e274ae1d0","fromNode":"sub12_1","fromSide":"bottom","toNode":"sub12_2","toSide":"top"},
+		{"id":"2c585ee98eb608c1","fromNode":"subsub12_1_1","fromSide":"bottom","toNode":"subsub12_1_2","toSide":"top"},
+		{"id":"70ef0035445a79a1","fromNode":"subsub12_2_1","fromSide":"bottom","toNode":"subsub12_2_2","toSide":"top"},
+		{"id":"ee7fce4a7c1de73c","fromNode":"subsub12_3_1","fromSide":"bottom","toNode":"subsub12_3_2","toSide":"top"},
+		{"id":"c5c80e6fa88739cd","fromNode":"sub12_2","fromSide":"bottom","toNode":"sub12_3","toSide":"top"}
+	]
+}
